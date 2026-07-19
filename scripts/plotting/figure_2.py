@@ -6,7 +6,7 @@ import pandas as pd
 from matplotlib import pyplot as plt
 from matplotlib import pylab as pl
 
-from scripts.plotting.tasks import setup_matplotlib
+from tasks import setup_matplotlib
 from src.setup.get_dir import DATA_DIR, FIG_DIR
 
 data_dir = os.path.join(DATA_DIR, "figure_2")
@@ -18,14 +18,14 @@ if not os.path.exists(data_path):
     raise FileNotFoundError(f"Data file not found: {data_path}.")
 df = pd.read_csv(data_path, index_col=False)
 
-fig, axes_all = plt.subplots(4, 3)
+fig, axes_all = plt.subplots(4, 3, constrained_layout=True)
 
 for grouped, axes in zip(df.groupby("name"), axes_all.T):
     name, group = grouped
 
     if name == "gaussian":
         x = 0.015
-        axins = axes[1].inset_axes([x, 0.515, 0.485 - x, 0.465],
+        axins = axes[1].inset_axes([x, 0.515, 0.485 - x, 0.46],
                                    xlim=(0.375, 0.675),
                                    ylim=(0.375, 0.675),
                                    xticklabels=[],
@@ -47,7 +47,7 @@ for grouped, axes in zip(df.groupby("name"), axes_all.T):
         axes[0].plot(0.5 * (f[:-1] + f[1:]), v_diff / (f[1] - f[0]), color=cmap(norm(amp)))
         axes[1].plot(sub_group["t"], f, color=cmap(norm(amp)))
         if name == "gaussian":
-            axins.plot(sub_group["t"], f, color=cmap(norm(amp)))
+            axins.plot(sub_group["t"], f, color=cmap(norm(amp)), linewidth=0.75)
         axes[2].plot(sub_group["t"], sub_group["J"], color=cmap(norm(amp)))
 
 
@@ -58,25 +58,23 @@ for grouped, axes in zip(df.groupby("name"), axes_all.T):
     if name == "gaussian":
         axes[1].indicate_inset_zoom(axins, edgecolor="black")
         
-        axes[0].set_ylabel("Virtual $Z$ pulse\namplitude")
-        axes[1].set_ylabel(r"$t=f(\tau)$")
-        axes[2].set_ylabel(r"$J_{ij}'(\tau)$")
-        axes[3].set_ylabel(r"$I'(\tau)$ and $Q'(\tau)$")
+        axes[0].set_ylabel(r"Virtual $\mathrm{Z}$ pulse"+"\namplitude")
+        axes[1].set_ylabel("Time dilation\n"+r"$t=f(\tau)$")
+        axes[2].set_ylabel("Interaction\ncontrol\n"+r"$J_{ij}'(\tau)$")
+        axes[3].set_ylabel("Single-qubit\nquadratures\n"+r"$I'(\tau)$ and $Q'(\tau)$")
 
-    axes[0].set_xlabel(r"$t$")
-    axes[1].set_xlabel(r"$\tau$")
-    axes[2].set_xlabel(r"$\tau$")
-    axes[3].set_xlabel(r"$\tau$")
+    axes[0].set_xlabel(r"Time $t$")
+    axes[1].set_xlabel(r"Dilated time $\tau$")
+    axes[2].set_xlabel(r"Dilated time $\tau$")
+    axes[3].set_xlabel(r"Dilated time $\tau$")
 
-axes_all[0, 0].set_title("Gaussian")
-axes_all[0, 1].set_title("Tanh")
-axes_all[0, 2].set_title("Tanh larger amplitude")
+axes_all[0, 0].set_title("Gaussian", fontsize=10)
+axes_all[0, 1].set_title("Tanh", fontsize=10)
+axes_all[0, 2].set_title("Tanh larger amplitude", fontsize=10)
 
 
-width = 7.05826
-height = width
+width = 6.05434
+height = width/1.2
 fig.set_size_inches(width, height)
-
-plt.tight_layout()
 
 fig.savefig(fig_path, dpi=600)

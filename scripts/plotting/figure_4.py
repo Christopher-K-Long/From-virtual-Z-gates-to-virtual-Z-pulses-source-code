@@ -6,7 +6,7 @@ import pandas as pd
 from matplotlib import pylab as pl
 from matplotlib import pyplot as plt
 
-from scripts.plotting.tasks import setup_matplotlib
+from tasks import setup_matplotlib
 from src.setup.get_dir import DATA_DIR, FIG_DIR
 
 data_dir = os.path.join(DATA_DIR, "figure_4")
@@ -42,12 +42,12 @@ fig, axis = plt.subplots(1,1)
 
 axis.axvline(30, linestyle="--", color="k", label="Difference in qubit frequencies")
 axis.loglog(df_gaussian["max_v"], df_gaussian["infidelity"], marker="o", label=f"Gaussian (gradient=${np.round(gaussian_gradient, 2)}$)", color=cmap(norm(0.4)))
-axis.loglog(df_tanh["max_v"], df_tanh["infidelity"], marker="o", label=f"Tanh (gradient=${np.round(tanh2_gradient, 2)}$)", color="orange")
-axis.set_xlabel("Virtual $Z$ pulse amplitude / MHz")
+axis.loglog(df_tanh["max_v"], df_tanh["infidelity"], marker="o", label=f"Tanh (gradient=${np.round(tanh2_gradient, 2)}$)", color=cmap(norm(0.9)))
+axis.set_xlabel("Virtual $\mathrm{Z}$ pulse amplitude / MHz")
 axis.set_ylabel("Infidelity")
 axis.legend()
-width = 7.05826
-height = 7.05826 * 0.4
+width = 6.05434
+height = 6.05434 * 0.4
 fig.set_size_inches(width, height)
 fig.tight_layout()
 fig.savefig(fig_path)
