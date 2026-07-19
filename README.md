@@ -1,6 +1,7 @@
 # From virtual Z gates to virtual Z pulses source code
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17123422.svg)](https://doi.org/10.5281/zenodo.17123422)
+[![SWH](https://archive.softwareheritage.org/badge/origin/https://doi.org/10.5281/zenodo.17123422/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://doi.org/10.5281/zenodo.17123422)
 
 This repository contains the source code required to reproduce and plot the data presented in:
 
@@ -56,6 +57,10 @@ in the root directory of this repository. Alternatively, if you only wish to rep
 python scripts/plotting/figure_X.py 
 ```
 in the root directory of this repository.
+
+## Archives
+
+Releases from this repository are assigned DOIs and can be found at https://doi.org/10.5281/zenodo.17123422. The DOI for all releases is [10.5281/zenodo.17123422](https://doi.org/10.5281/zenodo.17123422). Additionally, the releases are archived to https://archive.softwareheritage.org/swh:1:dir:e4eb839b33bbeaeb60395bd18a45477cc020a2d1.
 
 ## Updates
 
