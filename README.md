@@ -3,9 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17123422.svg)](https://doi.org/10.5281/zenodo.17123422)
 [![SWH](https://archive.softwareheritage.org/badge/origin/https://doi.org/10.5281/zenodo.17123422/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://doi.org/10.5281/zenodo.17123422)
 
-This repository contains the source code required to reproduce and plot the data presented in:
-
-C. K. Long and C. H. W. Barnes, From virtual Z gates to virtual Z pulses, 2025. arXiv: 2509.13453 \[quant-ph\]. https://arxiv.org/abs/2509.13453.
+This repository contains the source code required to reproduce and plot the data presented in chapter 5 of my PhD thesis.
 
 ## Installation
 
